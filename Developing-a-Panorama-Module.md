@@ -304,6 +304,7 @@ A few items to explain:
  to obtain all the data in a global as a JSON document.
 
 We need to change the front end dba.js to stringify the resulting JSON document:
+
 ```
 EWD.send(messageObj, function(responseObj) {
   $('#main-content').html(JSON.stringify(responseObj.message.serverKey));
@@ -313,6 +314,21 @@ EWD.send(messageObj, function(responseObj) {
 ![Title File Global](images/title_file_global.png)
 
 That data is too disoraganized to be useful, as we are grabbing the global 
-with everything, including indexes, and the zero data dictionary nodes. We
-better use something else: Luckily, Panorama provides such a fileman wrapper
-with various functions.
+with everything, including indexes, and the zero data dictionary nodes.
+
+So rather than getting everything, let's loop through the global and grab the
+zero nodes:
+
+```
+module.exports.handlers.getNumberspaceData = function(messageObj, session, send, finished) {
+  let titleFile = this.db.use('DIC','3.1');
+  let data = new Array();
+  titleFile.forEachChild((ien,node) => {
+    let zeroNode = node.$(0);
+    if (zeroNode.exists) data.push(zeroNode.value);
+  });
+  finished({'serverKey': data});
+};
+```
+
+![Title File Zero Nodes](images/title_file_zero_nodes.png)
