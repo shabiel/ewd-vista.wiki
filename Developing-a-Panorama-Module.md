@@ -303,7 +303,6 @@ A few items to explain:
  `.getDocument` to get all the data under that global. QEWD provides this feature
  to obtain all the data in a global as a JSON document.
 
-
 We need to change the front end dba.js to stringify the resulting JSON document:
 ```
 EWD.send(messageObj, function(responseObj) {
@@ -311,10 +310,9 @@ EWD.send(messageObj, function(responseObj) {
 });
 ```
 
+![Title File Global](images/title_file_global.png)
+
 That data is too disoraganized to be useful, as we are grabbing the global 
 with everything, including indexes, and the zero data dictionary nodes. We
 better use something else: Luckily, Panorama provides such a fileman wrapper
 with various functions.
-
-
-
