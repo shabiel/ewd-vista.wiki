@@ -186,15 +186,14 @@ var dba = {}; // main object!!!
 dba.prep = function(EWD) {
   console.log("I got loaded");
 };
-
 ```
+
 Pay attention to the naming of the main object. This the name supplied by
 `htmlName` or `clientModuleName` in package.json . If `clientModuleName` is
 supplied, it overrides the `htmlName`. So if clientModuleName is `dbaMod` and
 the htmlName is `dba-object`, then Panorama will try to load object `dbaMod` in
 the javascript file named `dba-object.js`. In our case, since we just supplied
 an htmlName of `dba`, our file is `dba.js` and our object in the file is `dba`.
-```
 
 At this point, restart QEWD, log-in, and click on `Database Administration`. If
 you look at the console after clicking, you will see the message.
