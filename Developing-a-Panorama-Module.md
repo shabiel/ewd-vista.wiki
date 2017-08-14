@@ -298,7 +298,12 @@ A few items to explain:
  data. Due to a bug with cache.node (it doesn't perform float to M String
  conversions properly), you need to make sure that if you use decimals in
  subscripts to quote them as if they are strings. Thus the reason `'3.1'` is
- quoted.
+ quoted. Once Intersystems tells me that that is fixed, you won't need to quote
+ the numbers anymore. However, keep in mind that M represents decimals without
+ a leading zero. So if you want a .1 node in a global, you should grab it as
+ '.1'.
+ * `this.db.use` accepts a series of subscripts to construct a global name.
+ If you want ^PS(50.6,0), you would write `this.db.use('PS','50.6',0)`.
  * Once you have a reference to a global using `this.db.use`, you use
  `.getDocument` to get all the data under that global. QEWD provides this feature
  to obtain all the data in a global as a JSON document.
@@ -332,3 +337,20 @@ module.exports.handlers.getNumberspaceData = function(messageObj, session, send,
 ```
 
 ![Title File Zero Nodes](images/title_file_zero_nodes.png)
+
+Let's explain the code: The M FOR loop is done using `node.forEachChild`, where
+node is a global reference obtained using `this.db.use`. `.forEachChild` accepts
+a call back with two parameters: the for loop subscript (here called `ien`),
+and the node variable is the global plus the loop subscript (here called `node`).
+So if `ien` is 1, then node is `^DIC(3.1,1)`.
+
+Let's talk about the `.$` operator. `.$` on a node lets you traverse down subscripts.
+So `node.$(0)` on a node of `^DIC(3.1,1)` will obtain node `^DIC(3.1,1,0)`. In
+the example above, we assign that to the variable `zeroNode`.
+
+`.exists` is the same as $data in M. It checks to see whether a node exists.
+
+`.value` gets you the value of the node. Unlike M, grabbing a non-existent value
+does not cause an error. You will just get back an empty string.
+
+
